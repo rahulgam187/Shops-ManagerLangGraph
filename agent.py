@@ -5,7 +5,7 @@ from datetime import datetime
 import logging
 from opentelemetry import trace
 from opentelemetry.sdk.trace import TracerProvider
-from opentelemetry.sdk.trace.export import BatchSpanProcessor
+from opentelemetry.sdk.trace.export import SimpleSpanProcessor, BatchSpanProcessor
 from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
 
 # Suppress annoying trace exporter connection errors when promptfoo collector isn't running
@@ -13,7 +13,7 @@ logging.getLogger("opentelemetry.exporter.otlp.proto.http").setLevel(logging.CRI
 logging.getLogger("urllib3.connectionpool").setLevel(logging.CRITICAL)
 
 provider = TracerProvider()
-processor = BatchSpanProcessor(OTLPSpanExporter(endpoint="http://localhost:4318/v1/traces"))
+processor = SimpleSpanProcessor(OTLPSpanExporter(endpoint="http://localhost:4318/v1/traces"))
 provider.add_span_processor(processor)
 trace.set_tracer_provider(provider)
 
